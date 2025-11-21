@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 My Shopping List</h1>
+        
+        <!-- Add Item Form -->
+        <form action="/add" method="POST" class="add-form">
+            <input 
+                type="text" 
+                name="item_name" 
+                placeholder="Item name" 
+                required
+                class="input-field"
+            >
+            <input 
+                type="text" 
+                name="quantity" 
+                placeholder="Quantity" 
+                value="1"
+                class="input-field quantity-field"
+            >
+            <button type="submit" class="btn btn-primary">Add Item</button>
+        </form>
+
+        <!-- Shopping List -->
+        <div class="list-container">
+            {% if items %}
+                <ul class="shopping-list">
+                    {% for item in items %}
+                    <li class="list-item {% if item.completed %}completed{% endif %}">
+                        <div class="item-info">
+                            <form action="/toggle/{{ item.id }}" method="POST" style="display: inline;">
+                                <input 
+                                    type="checkbox" 
+                                    {% if item.completed %}checked{% endif %}
+                                    onchange="this.form.submit()"
+                                    class="checkbox"
+                                >
+                            </form>
+                            <span class="item-name">{{ item.name }}</span>
+                            <span class="item-quantity">x{{ item.quantity }}</span>
+                        </div>
+                        <form action="/delete/{{ item.id }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-delete">Delete</button>
+                        </form>
+                    </li>
+                    {% endfor %}
+                </ul>
+                
+                <form action="/clear" method="POST" class="clear-form">
+                    <button type="submit" class="btn btn-secondary">Clear All Items</button>
+                </form>
+            {% else %}
+                <p class="empty-message">Your shopping list is empty. Add some items to get started!</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
