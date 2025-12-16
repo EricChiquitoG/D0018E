@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List - Go</title>
+</head>
+<body>
+    <div class="container">
+        <h1>My Shopping List</h1>
+        <p class="subtitle">Done in Go for D0018E</p>
+        
+        <!-- Add Item Form -->
+        <form action="/add" method="POST" class="add-form">
+            <input 
+                type="text" 
+                name="item_name" 
+                placeholder="Item name" 
+                required
+                class="input-field"
+            >
+            <input 
+                type="text" 
+                name="quantity" 
+                placeholder="Qty" 
+                value="1"
+                class="input-field quantity-field"
+            >
+            <button type="submit" class="btn btn-primary">Add Item</button>
+        </form>
+
+        <!-- Shopping List -->
+        <div class="list-container">
+            {{ if .Items }}
+                <ul class="shopping-list">
+                    {{ range .Items }}
+                    <li class="list-item {{ if .Completed }}completed{{ end }}">
+                        <div class="item-info">
+                            <form action="/toggle/{{ .ID }}" method="POST" style="display: inline;">
+                                <input 
+                                    type="checkbox" 
+                                    {{ if .Completed }}checked{{ end }}
+                                    onchange="this.form.submit()"
+                                    class="checkbox"
+                                >
+                            </form>
+                            <span class="item-name">{{ .Name }}</span>
+                            <span class="item-quantity">x{{ .Quantity }}</span>
+                        </div>
+                        <form action="/delete/{{ .ID }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-delete">Delete</button>
+                        </form>
+                    </li>
+                    {{ end }}
+                </ul>
+                
+                <form action="/clear" method="POST" class="clear-form">
+                    <button type="submit" class="btn btn-secondary">Clear All Items</button>
+                </form>
+            {{ else }}
+                <p class="empty-message">Your shopping list is empty. Add some items to get started!</p>
+            {{ end }}
+        </div>
+    </div>
+</body>
+</html>
